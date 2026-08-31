@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -87,6 +88,7 @@ border-radius:6px;
 text-decoration:none;
 font-weight:700;
 transition:.3s;
+border:none;
 }
 
 .btn:hover{
@@ -159,6 +161,10 @@ margin-bottom:55px;
 .section-title h2{
 font-size:42px;
 margin-bottom:12px;
+}
+
+.section-title h2 span{
+color:#d4af37;
 }
 
 .section-title p{
@@ -415,13 +421,15 @@ background:#f8f8f8;
 
 .contact-grid{
 display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:20px;
+grid-template-columns:repeat(2,1fr);
+gap:25px;
+max-width:800px;
+margin:auto;
 }
 
 .contact-box{
 background:#fff;
-padding:30px;
+padding:35px;
 text-align:center;
 border-radius:10px;
 border:1px solid #eee;
@@ -435,18 +443,93 @@ margin-bottom:10px;
 color:#d4af37;
 text-decoration:none;
 font-weight:bold;
+font-size:18px;
 }
 
 /* FOOTER */
 
 footer{
-background:#050505;
+background:#070914;
 color:#aaa;
-padding:30px 0;
-text-align:center;
+padding:65px 0 25px;
 }
 
-footer strong{
+.footer-grid{
+display:grid;
+grid-template-columns:1.3fr 1fr 1fr;
+gap:60px;
+padding-bottom:45px;
+border-bottom:1px solid #252b4d;
+}
+
+.footer-logo{
+font-size:25px;
+font-weight:800;
+color:#fff;
+margin-bottom:18px;
+}
+
+.footer-logo span{
+color:#d4af37;
+}
+
+.footer-description{
+max-width:330px;
+color:#9da6c8;
+line-height:1.8;
+}
+
+.footer-title{
+color:#6f80d8;
+font-size:14px;
+font-weight:bold;
+letter-spacing:1px;
+margin-bottom:20px;
+text-transform:uppercase;
+}
+
+.footer-links{
+list-style:none;
+}
+
+.footer-links li{
+margin-bottom:12px;
+}
+
+.footer-links a{
+color:#9da6c8;
+text-decoration:none;
+transition:.3s;
+}
+
+.footer-links a:hover{
+color:#d4af37;
+}
+
+.footer-contact p{
+margin-bottom:15px;
+color:#9da6c8;
+}
+
+.footer-contact a{
+color:#9da6c8;
+text-decoration:none;
+}
+
+.footer-contact a:hover{
+color:#d4af37;
+}
+
+.footer-bottom{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding-top:25px;
+color:#6f80b8;
+font-size:14px;
+}
+
+.footer-bottom strong{
 color:#d4af37;
 }
 
@@ -463,6 +546,32 @@ border-radius:50px;
 text-decoration:none;
 font-weight:bold;
 z-index:999;
+box-shadow:0 5px 20px rgba(0,0,0,.2);
+}
+
+.whatsapp:hover{
+background:#1ebe5d;
+color:#fff;
+}
+
+/* BACK TO TOP */
+
+.top{
+position:fixed;
+right:20px;
+bottom:85px;
+width:45px;
+height:45px;
+border-radius:50%;
+background:#d4af37;
+color:#000;
+display:flex;
+align-items:center;
+justify-content:center;
+text-decoration:none;
+font-size:20px;
+font-weight:bold;
+z-index:998;
 }
 
 /* MOBILE */
@@ -484,12 +593,21 @@ grid-template-columns:1fr 1fr;
 grid-template-columns:1fr 1fr;
 }
 
+.footer-grid{
+grid-template-columns:1fr 1fr;
+}
+
 }
 
 @media(max-width:600px){
 
 nav ul{
 display:none;
+}
+
+nav .btn{
+padding:10px 15px;
+font-size:14px;
 }
 
 .hero{
@@ -510,7 +628,8 @@ padding:30px;
 .pricing-grid,
 .review-grid,
 .faq-grid,
-.contact-grid{
+.contact-grid,
+.footer-grid{
 grid-template-columns:1fr;
 }
 
@@ -522,9 +641,16 @@ grid-template-columns:1fr 1fr;
 font-size:32px;
 }
 
+.footer-bottom{
+flex-direction:column;
+gap:10px;
+text-align:center;
+}
+
 }
 
 </style>
+
 </head>
 
 <body>
@@ -620,39 +746,21 @@ A simple and professional process from start to finish.
 <div class="steps">
 
 <div class="step">
-
 <div class="step-number">1</div>
-
 <h3>Choose Your Service</h3>
-
-<p>
-Select the SEO service or package that matches your requirements.
-</p>
-
+<p>Select the SEO service or package that matches your requirements.</p>
 </div>
 
 <div class="step">
-
 <div class="step-number">2</div>
-
 <h3>We Build Your Campaign</h3>
-
-<p>
-Our team works on your campaign according to the selected strategy.
-</p>
-
+<p>Our team works on your campaign according to the selected strategy.</p>
 </div>
 
 <div class="step">
-
 <div class="step-number">3</div>
-
 <h3>Receive Your Report</h3>
-
-<p>
-Get a detailed report of the completed work and delivered links.
-</p>
-
+<p>Get a detailed report of the completed work and delivered links.</p>
 </div>
 
 </div>
@@ -681,75 +789,39 @@ Professional SEO solutions for businesses and websites.
 <div class="service-grid">
 
 <div class="service">
-
 <div class="service-icon">🔗</div>
-
 <h3>Guest Posting</h3>
-
-<p>
-Quality guest posting campaigns designed to build authority and relevant backlinks.
-</p>
-
+<p>Quality guest posting campaigns designed to build authority and relevant backlinks.</p>
 </div>
 
 <div class="service">
-
 <div class="service-icon">🚀</div>
-
 <h3>PBN Backlinks</h3>
-
-<p>
-Premium PBN backlink campaigns for websites looking for stronger link profiles.
-</p>
-
+<p>Premium PBN backlink campaigns for websites looking for stronger link profiles.</p>
 </div>
 
 <div class="service">
-
 <div class="service-icon">📝</div>
-
 <h3>Article Submission</h3>
-
-<p>
-Strategic article submissions to support your website's online presence.
-</p>
-
+<p>Strategic article submissions to support your website's online presence.</p>
 </div>
 
 <div class="service">
-
 <div class="service-icon">🌐</div>
-
 <h3>Web 2.0 Backlinks</h3>
-
-<p>
-Web 2.0 properties created as part of a customized link building campaign.
-</p>
-
+<p>Web 2.0 properties created as part of a customized link building campaign.</p>
 </div>
 
 <div class="service">
-
 <div class="service-icon">📁</div>
-
 <h3>Directory Links</h3>
-
-<p>
-Business and website directory submissions for additional online visibility.
-</p>
-
+<p>Business and website directory submissions for additional online visibility.</p>
 </div>
 
 <div class="service">
-
 <div class="service-icon">📈</div>
-
 <h3>Custom SEO Campaign</h3>
-
-<p>
-Custom backlink packages created around your website and campaign requirements.
-</p>
-
+<p>Custom backlink packages created around your website and campaign requirements.</p>
 </div>
 
 </div>
@@ -769,52 +841,30 @@ Custom backlink packages created around your website and campaign requirements.
 
 <h2>Why Choose <span>LarissaSEO?</span></h2>
 
-<p>
-Focused on quality, communication and professional delivery.
-</p>
+<p>Focused on quality, communication and professional delivery.</p>
 
 </div>
 
 <div class="why-grid">
 
 <div class="why">
-
 <h3>⭐ Quality Focus</h3>
-
-<p>
-We focus on quality and relevance instead of simply delivering a large number of random links.
-</p>
-
+<p>We focus on quality and relevance instead of simply delivering a large number of random links.</p>
 </div>
 
 <div class="why">
-
 <h3>📊 Detailed Reports</h3>
-
-<p>
-Receive clear campaign reports so you can review the completed work.
-</p>
-
+<p>Receive clear campaign reports so you can review the completed work.</p>
 </div>
 
 <div class="why">
-
 <h3>⚡ Reliable Delivery</h3>
-
-<p>
-Projects are completed according to the delivery timeline of the selected service.
-</p>
-
+<p>Projects are completed according to the delivery timeline of the selected service.</p>
 </div>
 
 <div class="why">
-
 <h3>💬 Direct Communication</h3>
-
-<p>
-Stay connected with us through WhatsApp, Telegram or email.
-</p>
-
+<p>Stay connected with us through WhatsApp or email.</p>
 </div>
 
 </div>
@@ -869,14 +919,11 @@ Stay connected with us through WhatsApp, Telegram or email.
 
 <h2>Popular <span>SEO Packages</span></h2>
 
-<p>
-Choose a package or contact us for a custom campaign.
-</p>
+<p>Choose a package or contact us for a custom campaign.</p>
 
 </div>
 
 <div class="pricing-grid">
-
 
 <div class="price-card">
 
@@ -900,9 +947,7 @@ Choose a package or contact us for a custom campaign.
 
 <div class="price-card popular">
 
-<div class="popular-label">
-MOST POPULAR
-</div>
+<div class="popular-label">MOST POPULAR</div>
 
 <h3>Professional</h3>
 
@@ -960,9 +1005,7 @@ MOST POPULAR
 
 <h2>Client <span>Reviews</span></h2>
 
-<p>
-Feedback from clients around the world.
-</p>
+<p>Feedback from clients around the world.</p>
 
 </div>
 
@@ -980,6 +1023,7 @@ Feedback from clients around the world.
 
 </div>
 
+
 <div class="review">
 
 <div class="stars">★★★★★</div>
@@ -991,6 +1035,7 @@ Feedback from clients around the world.
 <strong>— Client, UK</strong>
 
 </div>
+
 
 <div class="review">
 
@@ -1026,43 +1071,23 @@ Feedback from clients around the world.
 <div class="faq-grid">
 
 <div class="faq">
-
 <h3>How long does delivery take?</h3>
-
-<p>
-Delivery depends on the package selected. The estimated delivery time is shown with each package.
-</p>
-
+<p>Delivery depends on the package selected. The estimated delivery time is shown with each package.</p>
 </div>
 
 <div class="faq">
-
 <h3>Do you provide reports?</h3>
-
-<p>
-Yes. Campaign reports are provided according to the selected service.
-</p>
-
+<p>Yes. Campaign reports are provided according to the selected service.</p>
 </div>
 
 <div class="faq">
-
 <h3>Can I request a custom package?</h3>
-
-<p>
-Yes. Contact us with your requirements and we can discuss a custom campaign.
-</p>
-
+<p>Yes. Contact us with your requirements and we can discuss a custom campaign.</p>
 </div>
 
 <div class="faq">
-
 <h3>How can I place an order?</h3>
-
-<p>
-Contact us through WhatsApp, Telegram or email to discuss your project.
-</p>
-
+<p>Contact us through WhatsApp or email to discuss your project.</p>
 </div>
 
 </div>
@@ -1101,31 +1126,7 @@ Let's discuss your SEO campaign and find the right solution for your website.
 
 <h2>Contact <span>LarissaSEO</span></h2>
 
-<p>
-Get in touch with us today.
-</p>
-
-</div>
-
-<div class="contact-grid">
-
-<div class="contact-box">
-
-<h3>📱 WhatsApp</h3>
-
-<!-- CONTACT -->
-
-<section class="contact" id="contact">
-
-<div class="container">
-
-<div class="section-title">
-
-<h2>Contact <span>LarissaSEO</span></h2>
-
-<p>
-Get in touch with us today.
-</p>
+<p>Get in touch with us today.</p>
 
 </div>
 
@@ -1140,6 +1141,7 @@ Get in touch with us today.
 </a>
 
 </div>
+
 
 <div class="contact-box">
 
@@ -1156,3 +1158,106 @@ larissapereiraseo@gmail.com
 </div>
 
 </section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="container">
+
+<div class="footer-grid">
+
+<div>
+
+<div class="footer-logo">
+Larissa<span>SEO</span>
+</div>
+
+<p class="footer-description">
+LarissaSEO — professional SEO and link building services for websites and businesses that want stronger online visibility and better search rankings.
+</p>
+
+</div>
+
+
+<div>
+
+<div class="footer-title">
+Navigate
+</div>
+
+<ul class="footer-links">
+
+<li><a href="#home">Home</a></li>
+
+<li><a href="#services">Services</a></li>
+
+<li><a href="#pricing">Pricing</a></li>
+
+<li><a href="#reviews">Reviews</a></li>
+
+<li><a href="#contact">Contact</a></li>
+
+</ul>
+
+</div>
+
+
+<div class="footer-contact">
+
+<div class="footer-title">
+Get In Touch
+</div>
+
+<p>
+📱 <a href="https://wa.me/923368317498" target="_blank">
++92 336 8317498
+</a>
+</p>
+
+<p>
+📧 <a href="mailto:larissapereiraseo@gmail.com">
+larissapereiraseo@gmail.com
+</a>
+</p>
+
+</div>
+
+</div>
+
+
+<div class="footer-bottom">
+
+<div>
+© 2026 <strong>LarissaSEO</strong>. All rights reserved.
+</div>
+
+<div>
+Premium SEO & Link Building
+</div>
+
+</div>
+
+</div>
+
+</footer>
+
+
+<!-- WHATSAPP BUTTON -->
+
+<a
+class="whatsapp"
+href="https://wa.me/923368317498"
+target="_blank">
+💬 WhatsApp
+</a>
+
+
+<!-- BACK TO TOP -->
+
+<a class="top" href="#home">↑</a>
+
+
+</body>
+</html>
