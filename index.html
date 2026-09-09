@@ -1,7 +1,7 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -10,7 +10,6 @@
 <meta name="description" content="LarissaSEO provides professional SEO, guest posting, link building and digital marketing services for businesses worldwide.">
 
 <style>
-
 *{
 margin:0;
 padding:0;
@@ -18,13 +17,11 @@ box-sizing:border-box;
 font-family:Arial,Helvetica,sans-serif;
 }
 
-html{
-scroll-behavior:smooth;
-}
+html{scroll-behavior:smooth;}
 
 body{
-background:#ffffff;
-color:#111111;
+background:#080808;
+color:#fff;
 line-height:1.6;
 overflow-x:hidden;
 }
@@ -35,14 +32,12 @@ max-width:1200px;
 margin:auto;
 }
 
-/* =========================
-NAVBAR
-========================= */
+/* NAVBAR */
 
 nav{
-background:#ffffff;
+background:#080808;
 padding:20px 0;
-border-bottom:1px solid #eeeeee;
+border-bottom:1px solid #292929;
 position:sticky;
 top:0;
 z-index:1000;
@@ -57,16 +52,13 @@ justify-content:space-between;
 .logo{
 font-size:27px;
 font-weight:800;
-color:#111111;
-transition:.3s;
+color:#fff;
 }
 
-.logo span{
-color:#d4af37;
-}
-
-.logo:hover{
-transform:scale(1.05);
+.logo span,
+.section-title span,
+.hero h1 span{
+color:#ff6b00;
 }
 
 nav ul{
@@ -77,50 +69,56 @@ list-style:none;
 
 nav a{
 text-decoration:none;
-color:#222;
+color:#ddd;
 font-weight:600;
 transition:.3s;
 }
 
-nav a:hover{
-color:#d4af37;
-}
-
-/* =========================
-BUTTON
-========================= */
+nav a:hover{color:#ff6b00;}
 
 .btn{
 display:inline-block;
-background:#d4af37;
-color:#000;
+background:#ff6b00;
+color:#fff;
 padding:13px 25px;
 border-radius:6px;
 text-decoration:none;
 font-weight:700;
 transition:.35s;
 border:none;
-position:relative;
-overflow:hidden;
 }
 
 .btn:hover{
-background:#111;
-color:#fff;
-transform:translateY(-4px) scale(1.03);
-box-shadow:0 10px 25px rgba(212,175,55,.35);
+background:#ff8533;
+transform:translateY(-4px);
+box-shadow:0 10px 25px rgba(255,107,0,.35);
 }
 
-/* =========================
-HERO
-========================= */
+/* HERO */
 
 .hero{
-background:#f8f8f8;
-padding:110px 0;
+position:relative;
+background:
+linear-gradient(90deg,rgba(0,0,0,.92),rgba(0,0,0,.55)),
+url('seo-hero.png') center/cover no-repeat;
+padding:120px 0;
+overflow:hidden;
+}
+
+.hero::before{
+content:"";
+position:absolute;
+inset:0;
+background:
+radial-gradient(circle at 20% 50%,rgba(255,107,0,.18),transparent 35%),
+radial-gradient(circle at 80% 50%,rgba(255,107,0,.12),transparent 35%);
+animation:heroGlow 6s ease-in-out infinite alternate;
+pointer-events:none;
 }
 
 .hero-content{
+position:relative;
+z-index:1;
 display:grid;
 grid-template-columns:1.2fr .8fr;
 gap:60px;
@@ -134,33 +132,28 @@ margin-bottom:25px;
 animation:fadeUp 1s ease both;
 }
 
-.hero h1 span{
-color:#d4af37;
-}
-
 .hero p{
 font-size:19px;
-color:#666;
+color:#ccc;
 max-width:650px;
 margin-bottom:25px;
 animation:fadeUp 1s ease .2s both;
 }
 
-.hero .btn{
-animation:fadeUp 1s ease .4s both;
-}
+.hero .btn{margin-right:10px;}
 
 .hero-box{
-background:#111;
+background:rgba(10,10,10,.85);
 color:#fff;
 padding:45px;
 border-radius:15px;
-box-shadow:0 15px 40px rgba(0,0,0,.15);
-animation:heroBox 1s ease .2s both, floating 4s ease-in-out 1.5s infinite;
+border:1px solid #333;
+box-shadow:0 15px 40px rgba(0,0,0,.4);
+animation:heroBox 1s ease .2s both,floating 4s ease-in-out 1.5s infinite;
 }
 
 .hero-box h2{
-color:#d4af37;
+color:#ff6b00;
 font-size:28px;
 margin-bottom:15px;
 }
@@ -170,13 +163,9 @@ color:#ccc;
 font-size:16px;
 }
 
-/* =========================
-GENERAL
-========================= */
+/* GENERAL */
 
-section{
-padding:90px 0;
-}
+section{padding:90px 0;}
 
 .section-title{
 text-align:center;
@@ -189,17 +178,9 @@ font-size:42px;
 margin-bottom:12px;
 }
 
-.section-title h2 span{
-color:#d4af37;
-}
+.section-title p{color:#aaa;}
 
-.section-title p{
-color:#777;
-}
-
-/* =========================
-HOW IT WORKS
-========================= */
+/* HOW IT WORKS */
 
 .steps{
 display:grid;
@@ -210,25 +191,17 @@ gap:25px;
 .step{
 text-align:center;
 padding:35px 25px;
-border:1px solid #e7e7e7;
+border:1px solid #292929;
 border-radius:12px;
-background:#fff;
+background:#111;
 transition:.4s;
 animation:fadeUp 1s ease both;
 }
 
-.step:nth-child(2){
-animation-delay:.15s;
-}
-
-.step:nth-child(3){
-animation-delay:.3s;
-}
-
 .step:hover{
 transform:translateY(-10px);
-box-shadow:0 18px 40px rgba(0,0,0,.10);
-border-color:#d4af37;
+box-shadow:0 18px 40px rgba(255,107,0,.12);
+border-color:#ff6b00;
 }
 
 .step-number{
@@ -237,32 +210,19 @@ height:55px;
 line-height:55px;
 margin:0 auto 20px;
 border-radius:50%;
-background:#d4af37;
-color:#000;
+background:#ff6b00;
+color:#fff;
 font-size:22px;
 font-weight:bold;
-transition:.4s;
 }
 
-.step:hover .step-number{
-transform:rotate(360deg) scale(1.1);
-}
+.step h3{margin-bottom:10px;}
 
-.step h3{
-margin-bottom:10px;
-}
+.step p{color:#aaa;}
 
-.step p{
-color:#777;
-}
+/* SERVICES */
 
-/* =========================
-SERVICES
-========================= */
-
-.services{
-background:#f8f8f8;
-}
+.services{background:#111;}
 
 .service-grid{
 display:grid;
@@ -271,38 +231,18 @@ gap:25px;
 }
 
 .service{
-background:#fff;
+background:#181818;
 padding:35px 25px;
 border-radius:12px;
-border:1px solid #eee;
+border:1px solid #292929;
 transition:.4s;
 animation:fadeUp 1s ease both;
 }
 
-.service:nth-child(2){
-animation-delay:.1s;
-}
-
-.service:nth-child(3){
-animation-delay:.2s;
-}
-
-.service:nth-child(4){
-animation-delay:.3s;
-}
-
-.service:nth-child(5){
-animation-delay:.4s;
-}
-
-.service:nth-child(6){
-animation-delay:.5s;
-}
-
 .service:hover{
-transform:translateY(-10px) scale(1.02);
-box-shadow:0 18px 40px rgba(0,0,0,.10);
-border-color:#d4af37;
+transform:translateY(-10px);
+box-shadow:0 18px 40px rgba(255,107,0,.12);
+border-color:#ff6b00;
 }
 
 .service-icon{
@@ -316,17 +256,11 @@ transition:.4s;
 transform:scale(1.2) rotate(8deg);
 }
 
-.service h3{
-margin-bottom:10px;
-}
+.service h3{margin-bottom:10px;}
 
-.service p{
-color:#777;
-}
+.service p{color:#aaa;}
 
-/* =========================
-WHY US
-========================= */
+/* WHY US */
 
 .why-grid{
 display:grid;
@@ -336,28 +270,27 @@ gap:20px;
 
 .why{
 padding:25px;
-border-left:4px solid #d4af37;
-background:#fafafa;
+border-left:4px solid #ff6b00;
+background:#111;
 transition:.4s;
-animation:fadeLeft 1s ease both;
-}
-
-.why:nth-child(even){
-animation-name:fadeRight;
 }
 
 .why:hover{
 transform:translateX(8px);
-box-shadow:0 12px 30px rgba(0,0,0,.08);
+box-shadow:0 12px 30px rgba(255,107,0,.1);
 }
 
-/* =========================
-STATS
-========================= */
+.why h3{margin-bottom:7px;}
+
+.why p{color:#aaa;}
+
+/* STATS */
 
 .stats{
 background:#111;
 color:#fff;
+border-top:1px solid #292929;
+border-bottom:1px solid #292929;
 }
 
 .stats-grid{
@@ -367,26 +300,18 @@ gap:20px;
 text-align:center;
 }
 
-.stat{
-transition:.4s;
-}
+.stat{transition:.4s;}
 
-.stat:hover{
-transform:translateY(-8px);
-}
+.stat:hover{transform:translateY(-8px);}
 
 .stat h2{
 font-size:42px;
-color:#d4af37;
+color:#ff6b00;
 }
 
-.stat p{
-color:#bbb;
-}
+.stat p{color:#aaa;}
 
-/* =========================
-PRICING
-========================= */
+/* PRICING */
 
 .pricing-grid{
 display:grid;
@@ -395,40 +320,27 @@ gap:25px;
 }
 
 .price-card{
-border:1px solid #ddd;
+border:1px solid #292929;
 border-radius:12px;
 padding:35px 25px;
 text-align:center;
-background:#fff;
+background:#111;
 transition:.4s;
-animation:fadeUp 1s ease both;
-}
-
-.price-card:nth-child(2){
-animation-delay:.2s;
-}
-
-.price-card:nth-child(3){
-animation-delay:.4s;
 }
 
 .price-card:hover{
 transform:translateY(-10px);
-box-shadow:0 20px 45px rgba(0,0,0,.12);
+box-shadow:0 20px 45px rgba(255,107,0,.12);
 }
 
 .price-card.popular{
-border:2px solid #d4af37;
+border:2px solid #ff6b00;
 position:relative;
-}
-
-.price-card.popular:hover{
-box-shadow:0 20px 50px rgba(212,175,55,.30);
 }
 
 .popular-label{
 display:inline-block;
-background:#d4af37;
+background:#ff6b00;
 padding:5px 15px;
 border-radius:20px;
 font-size:12px;
@@ -440,6 +352,7 @@ margin-bottom:15px;
 font-size:45px;
 font-weight:bold;
 margin:15px 0;
+color:#ff6b00;
 }
 
 .price-card ul{
@@ -450,22 +363,12 @@ margin:25px 0;
 
 .price-card li{
 padding:7px 0;
-color:#555;
-transition:.3s;
+color:#bbb;
 }
 
-.price-card li:hover{
-color:#d4af37;
-padding-left:5px;
-}
+/* REVIEWS */
 
-/* =========================
-REVIEWS
-========================= */
-
-.reviews{
-background:#f8f8f8;
-}
+.reviews{background:#111;}
 
 .review-grid{
 display:grid;
@@ -474,51 +377,36 @@ gap:25px;
 }
 
 .review{
-background:#fff;
+background:#181818;
 padding:30px;
 border-radius:12px;
-border:1px solid #eee;
+border:1px solid #292929;
 transition:.4s;
-animation:fadeUp 1s ease both;
-}
-
-.review:nth-child(2){
-animation-delay:.2s;
-}
-
-.review:nth-child(3){
-animation-delay:.4s;
 }
 
 .review:hover{
 transform:translateY(-8px);
-box-shadow:0 15px 35px rgba(0,0,0,.10);
+box-shadow:0 15px 35px rgba(255,107,0,.1);
 }
 
 .stars{
-color:#d4af37;
+color:#ff6b00;
 font-size:20px;
 margin-bottom:15px;
-transition:.3s;
-}
-
-.review:hover .stars{
-letter-spacing:3px;
 }
 
 .review p{
-color:#666;
+color:#bbb;
 font-style:italic;
 }
 
 .review strong{
 display:block;
 margin-top:20px;
+color:#fff;
 }
 
-/* =========================
-FAQ
-========================= */
+/* FAQ */
 
 .faq-grid{
 display:grid;
@@ -528,44 +416,28 @@ gap:25px;
 
 .faq{
 padding:25px;
-background:#f8f8f8;
+background:#111;
 border-radius:10px;
+border:1px solid #292929;
 transition:.4s;
-animation:fadeUp 1s ease both;
-}
-
-.faq:nth-child(2){
-animation-delay:.15s;
-}
-
-.faq:nth-child(3){
-animation-delay:.3s;
-}
-
-.faq:nth-child(4){
-animation-delay:.45s;
 }
 
 .faq:hover{
 transform:translateY(-6px);
-box-shadow:0 12px 30px rgba(0,0,0,.08);
-border-left:4px solid #d4af37;
+box-shadow:0 12px 30px rgba(255,107,0,.08);
+border-left:4px solid #ff6b00;
 }
 
-.faq h3{
-margin-bottom:8px;
-}
+.faq h3{margin-bottom:8px;}
 
-.faq p{
-color:#777;
-}
+.faq p{color:#aaa;}
 
-/* =========================
-CTA
-========================= */
+/* CTA */
 
 .cta{
-background:#111;
+background:
+linear-gradient(135deg,rgba(0,0,0,.95),rgba(255,107,0,.15)),
+url('seo-hero.png') center/cover no-repeat;
 color:#fff;
 text-align:center;
 }
@@ -573,26 +445,16 @@ text-align:center;
 .cta h2{
 font-size:42px;
 margin-bottom:15px;
-animation:fadeUp 1s ease both;
 }
 
 .cta p{
-color:#bbb;
+color:#ccc;
 margin-bottom:20px;
-animation:fadeUp 1s ease .2s both;
 }
 
-.cta .btn{
-animation:goldGlow 2s ease-in-out infinite;
-}
+/* CONTACT */
 
-/* =========================
-CONTACT
-========================= */
-
-.contact{
-background:#f8f8f8;
-}
+.contact{background:#111;}
 
 .contact-grid{
 display:grid;
@@ -603,47 +465,33 @@ margin:auto;
 }
 
 .contact-box{
-background:#fff;
+background:#181818;
 padding:35px;
 text-align:center;
 border-radius:10px;
-border:1px solid #eee;
+border:1px solid #292929;
 transition:.4s;
-animation:fadeUp 1s ease both;
-}
-
-.contact-box:nth-child(2){
-animation-delay:.2s;
 }
 
 .contact-box:hover{
 transform:translateY(-8px);
-box-shadow:0 15px 35px rgba(0,0,0,.10);
-border-color:#d4af37;
+box-shadow:0 15px 35px rgba(255,107,0,.1);
+border-color:#ff6b00;
 }
 
-.contact-box h3{
-margin-bottom:10px;
-}
+.contact-box h3{margin-bottom:10px;}
 
 .contact-box a{
-color:#d4af37;
+color:#ff6b00;
 text-decoration:none;
 font-weight:bold;
 font-size:18px;
-transition:.3s;
 }
 
-.contact-box a:hover{
-letter-spacing:.5px;
-}
-
-/* =========================
-FOOTER
-========================= */
+/* FOOTER */
 
 footer{
-background:#070914;
+background:#050505;
 color:#aaa;
 padding:65px 0 25px;
 }
@@ -653,7 +501,7 @@ display:grid;
 grid-template-columns:1.3fr 1fr 1fr;
 gap:60px;
 padding-bottom:45px;
-border-bottom:1px solid #252b4d;
+border-bottom:1px solid #292929;
 }
 
 .footer-logo{
@@ -661,25 +509,18 @@ font-size:25px;
 font-weight:800;
 color:#fff;
 margin-bottom:18px;
-transition:.3s;
 }
 
-.footer-logo span{
-color:#d4af37;
-}
-
-.footer-logo:hover{
-transform:translateX(5px);
-}
+.footer-logo span{color:#ff6b00;}
 
 .footer-description{
 max-width:330px;
-color:#9da6c8;
+color:#999;
 line-height:1.8;
 }
 
 .footer-title{
-color:#6f80d8;
+color:#ff6b00;
 font-size:14px;
 font-weight:bold;
 letter-spacing:1px;
@@ -687,56 +528,45 @@ margin-bottom:20px;
 text-transform:uppercase;
 }
 
-.footer-links{
-list-style:none;
-}
+.footer-links{list-style:none;}
 
-.footer-links li{
-margin-bottom:12px;
-}
+.footer-links li{margin-bottom:12px;}
 
 .footer-links a{
-color:#9da6c8;
+color:#999;
 text-decoration:none;
 transition:.3s;
 }
 
 .footer-links a:hover{
-color:#d4af37;
+color:#ff6b00;
 padding-left:5px;
 }
 
 .footer-contact p{
 margin-bottom:15px;
-color:#9da6c8;
+color:#999;
 }
 
 .footer-contact a{
-color:#9da6c8;
+color:#999;
 text-decoration:none;
-transition:.3s;
 }
 
-.footer-contact a:hover{
-color:#d4af37;
-}
+.footer-contact a:hover{color:#ff6b00;}
 
 .footer-bottom{
 display:flex;
 justify-content:space-between;
 align-items:center;
 padding-top:25px;
-color:#6f80b8;
+color:#777;
 font-size:14px;
 }
 
-.footer-bottom strong{
-color:#d4af37;
-}
+.footer-bottom strong{color:#ff6b00;}
 
-/* =========================
-WHATSAPP
-========================= */
+/* WHATSAPP */
 
 .whatsapp{
 position:fixed;
@@ -751,7 +581,6 @@ font-weight:bold;
 z-index:999;
 box-shadow:0 5px 20px rgba(0,0,0,.2);
 animation:whatsappPulse 2s infinite;
-transition:.3s;
 }
 
 .whatsapp:hover{
@@ -760,9 +589,7 @@ color:#fff;
 transform:scale(1.08);
 }
 
-/* =========================
-BACK TO TOP
-========================= */
+/* BACK TO TOP */
 
 .top{
 position:fixed;
@@ -771,8 +598,8 @@ bottom:85px;
 width:45px;
 height:45px;
 border-radius:50%;
-background:#d4af37;
-color:#000;
+background:#ff6b00;
+color:#fff;
 display:flex;
 align-items:center;
 justify-content:center;
@@ -785,96 +612,42 @@ transition:.3s;
 
 .top:hover{
 transform:translateY(-5px) rotate(360deg);
-box-shadow:0 8px 25px rgba(212,175,55,.35);
+box-shadow:0 8px 25px rgba(255,107,0,.35);
 }
 
-/* =========================
-ANIMATIONS
-========================= */
+/* ANIMATIONS */
 
 @keyframes fadeUp{
-from{
-opacity:0;
-transform:translateY(35px);
-}
-to{
-opacity:1;
-transform:translateY(0);
-}
-}
-
-@keyframes fadeLeft{
-from{
-opacity:0;
-transform:translateX(-35px);
-}
-to{
-opacity:1;
-transform:translateX(0);
-}
-}
-
-@keyframes fadeRight{
-from{
-opacity:0;
-transform:translateX(35px);
-}
-to{
-opacity:1;
-transform:translateX(0);
-}
+from{opacity:0;transform:translateY(35px);}
+to{opacity:1;transform:translateY(0);}
 }
 
 @keyframes heroBox{
-from{
-opacity:0;
-transform:translateX(50px);
-}
-to{
-opacity:1;
-transform:translateX(0);
-}
+from{opacity:0;transform:translateX(50px);}
+to{opacity:1;transform:translateX(0);}
 }
 
 @keyframes floating{
-0%,100%{
-transform:translateY(0);
-}
-50%{
-transform:translateY(-10px);
-}
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-10px);}
 }
 
-@keyframes goldGlow{
-0%,100%{
-box-shadow:0 0 0 rgba(212,175,55,0);
-}
-50%{
-box-shadow:0 0 25px rgba(212,175,55,.45);
-}
+@keyframes heroGlow{
+from{opacity:.5;transform:scale(1);}
+to{opacity:1;transform:scale(1.05);}
 }
 
 @keyframes whatsappPulse{
-0%{
-box-shadow:0 5px 20px rgba(0,0,0,.2),0 0 0 0 rgba(37,211,102,.5);
-}
-70%{
-box-shadow:0 5px 20px rgba(0,0,0,.2),0 0 0 15px rgba(37,211,102,0);
-}
-100%{
-box-shadow:0 5px 20px rgba(0,0,0,.2),0 0 0 0 rgba(37,211,102,0);
-}
+0%{box-shadow:0 5px 20px rgba(0,0,0,.2),0 0 0 0 rgba(37,211,102,.5);}
+70%{box-shadow:0 5px 20px rgba(0,0,0,.2),0 0 0 15px rgba(37,211,102,0);}
+100%{box-shadow:0 5px 20px rgba(0,0,0,.2),0 0 0 0 rgba(37,211,102,0);}
 }
 
-/* =========================
-MOBILE
-========================= */
+/* MOBILE */
 
 @media(max-width:900px){
 
-.hero-content{
-grid-template-columns:1fr;
-}
+.hero-content{grid-template-columns:1fr;}
 
 .steps,
 .service-grid,
@@ -883,38 +656,26 @@ grid-template-columns:1fr;
 grid-template-columns:1fr 1fr;
 }
 
-.stats-grid{
-grid-template-columns:1fr 1fr;
-}
+.stats-grid{grid-template-columns:1fr 1fr;}
 
-.footer-grid{
-grid-template-columns:1fr 1fr;
-}
+.footer-grid{grid-template-columns:1fr 1fr;}
 
 }
 
 @media(max-width:600px){
 
-nav ul{
-display:none;
-}
+nav ul{display:none;}
 
 nav .btn{
 padding:10px 15px;
 font-size:14px;
 }
 
-.hero{
-padding:70px 0;
-}
+.hero{padding:70px 0;}
 
-.hero h1{
-font-size:40px;
-}
+.hero h1{font-size:40px;}
 
-.hero-box{
-padding:30px;
-}
+.hero-box{padding:30px;}
 
 .steps,
 .service-grid,
@@ -927,13 +688,9 @@ padding:30px;
 grid-template-columns:1fr;
 }
 
-.stats-grid{
-grid-template-columns:1fr 1fr;
-}
+.stats-grid{grid-template-columns:1fr 1fr;}
 
-.section-title h2{
-font-size:32px;
-}
+.section-title h2{font-size:32px;}
 
 .footer-bottom{
 flex-direction:column;
@@ -955,8 +712,6 @@ bottom:75px;
 
 }
 
-/* REDUCE MOTION FOR USERS WHO PREFER IT */
-
 @media(prefers-reduced-motion:reduce){
 
 *{
@@ -967,9 +722,7 @@ scroll-behavior:auto !important;
 }
 
 }
-
 </style>
-
 </head>
 
 <body>
@@ -977,12 +730,9 @@ scroll-behavior:auto !important;
 <!-- NAVIGATION -->
 
 <nav>
-
 <div class="container nav-inner">
 
-<div class="logo">
-Larissa<span>SEO</span>
-</div>
+<div class="logo">Larissa<span>SEO</span></div>
 
 <ul>
 <li><a href="#home">Home</a></li>
@@ -995,14 +745,11 @@ Larissa<span>SEO</span>
 <a class="btn" href="#contact">Get Started</a>
 
 </div>
-
 </nav>
-
 
 <!-- HERO -->
 
 <header class="hero" id="home">
-
 <div class="container hero-content">
 
 <div>
@@ -1017,7 +764,6 @@ LarissaSEO helps businesses improve online visibility through professional SEO, 
 </p>
 
 <a class="btn" href="#services">Explore Services</a>
-
 <a class="btn" href="#contact">Contact Us</a>
 
 </div>
@@ -1042,24 +788,16 @@ Build authority, increase visibility and create a stronger online presence with 
 </div>
 
 </div>
-
 </header>
-
 
 <!-- HOW IT WORKS -->
 
 <section>
-
 <div class="container">
 
 <div class="section-title">
-
 <h2>How <span>LarissaSEO</span> Works</h2>
-
-<p>
-A simple and professional process from start to finish.
-</p>
-
+<p>A simple and professional process from start to finish.</p>
 </div>
 
 <div class="steps">
@@ -1083,26 +821,17 @@ A simple and professional process from start to finish.
 </div>
 
 </div>
-
 </div>
-
 </section>
-
 
 <!-- SERVICES -->
 
 <section class="services" id="services">
-
 <div class="container">
 
 <div class="section-title">
-
 <h2>Our <span>SEO Services</span></h2>
-
-<p>
-Professional SEO solutions for businesses and websites.
-</p>
-
+<p>Professional SEO solutions for businesses and websites.</p>
 </div>
 
 <div class="service-grid">
@@ -1144,24 +873,17 @@ Professional SEO solutions for businesses and websites.
 </div>
 
 </div>
-
 </div>
-
 </section>
-
 
 <!-- WHY CHOOSE -->
 
 <section>
-
 <div class="container">
 
 <div class="section-title">
-
 <h2>Why Choose <span>LarissaSEO?</span></h2>
-
 <p>Focused on quality, communication and professional delivery.</p>
-
 </div>
 
 <div class="why-grid">
@@ -1187,16 +909,12 @@ Professional SEO solutions for businesses and websites.
 </div>
 
 </div>
-
 </div>
-
 </section>
-
 
 <!-- STATS -->
 
 <section class="stats">
-
 <div class="container">
 
 <div class="stats-grid">
@@ -1222,32 +940,23 @@ Professional SEO solutions for businesses and websites.
 </div>
 
 </div>
-
 </div>
-
 </section>
-
 
 <!-- PRICING -->
 
 <section id="pricing">
-
 <div class="container">
 
 <div class="section-title">
-
 <h2>Popular <span>SEO Packages</span></h2>
-
 <p>Choose a package or contact us for a custom campaign.</p>
-
 </div>
 
 <div class="pricing-grid">
 
 <div class="price-card">
-
 <h3>Basic</h3>
-
 <div class="price">$37</div>
 
 <ul>
@@ -1260,16 +969,11 @@ Professional SEO solutions for businesses and websites.
 </ul>
 
 <a class="btn" href="#contact">Order Now</a>
-
 </div>
 
-
 <div class="price-card popular">
-
 <div class="popular-label">MOST POPULAR</div>
-
 <h3>Professional</h3>
-
 <div class="price">$85</div>
 
 <ul>
@@ -1283,14 +987,10 @@ Professional SEO solutions for businesses and websites.
 </ul>
 
 <a class="btn" href="#contact">Order Now</a>
-
 </div>
 
-
 <div class="price-card">
-
 <h3>Premium</h3>
-
 <div class="price">$299</div>
 
 <ul>
@@ -1304,87 +1004,53 @@ Professional SEO solutions for businesses and websites.
 </ul>
 
 <a class="btn" href="#contact">Order Now</a>
-
 </div>
 
 </div>
-
 </div>
-
 </section>
-
 
 <!-- REVIEWS -->
 
 <section class="reviews" id="reviews">
-
 <div class="container">
 
 <div class="section-title">
-
 <h2>Client <span>Reviews</span></h2>
-
 <p>Feedback from clients around the world.</p>
-
 </div>
 
 <div class="review-grid">
 
 <div class="review">
-
 <div class="stars">★★★★★</div>
-
-<p>
-"Professional service, quick communication and a detailed report. Very satisfied with the work."
-</p>
-
+<p>"Professional service, quick communication and a detailed report. Very satisfied with the work."</p>
 <strong>— Client, USA</strong>
-
 </div>
 
-
 <div class="review">
-
 <div class="stars">★★★★★</div>
-
-<p>
-"Good communication and fast delivery. The campaign was completed exactly as discussed."
-</p>
-
+<p>"Good communication and fast delivery. The campaign was completed exactly as discussed."</p>
 <strong>— Client, UK</strong>
-
 </div>
-
 
 <div class="review">
-
 <div class="stars">★★★★★</div>
-
-<p>
-"Great experience with LarissaSEO. Professional service and good support throughout the project."
-</p>
-
+<p>"Great experience with LarissaSEO. Professional service and good support throughout the project."</p>
 <strong>— Client, Indonesia</strong>
-
 </div>
 
 </div>
-
 </div>
-
 </section>
-
 
 <!-- FAQ -->
 
 <section>
-
 <div class="container">
 
 <div class="section-title">
-
 <h2>Frequently Asked <span>Questions</span></h2>
-
 </div>
 
 <div class="faq-grid">
@@ -1410,173 +1076,103 @@ Professional SEO solutions for businesses and websites.
 </div>
 
 </div>
-
 </div>
-
 </section>
-
 
 <!-- CTA -->
 
 <section class="cta">
-
 <div class="container">
 
 <h2>Ready To Grow Your Website?</h2>
-
-<p>
-Let's discuss your SEO campaign and find the right solution for your website.
-</p>
-
+<p>Let's discuss your SEO campaign and find the right solution for your website.</p>
 <a class="btn" href="#contact">Start Your Campaign</a>
 
 </div>
-
 </section>
-
 
 <!-- CONTACT -->
 
 <section class="contact" id="contact">
-
 <div class="container">
 
 <div class="section-title">
-
 <h2>Contact <span>LarissaSEO</span></h2>
-
 <p>Get in touch with us today.</p>
-
 </div>
 
 <div class="contact-grid">
 
 <div class="contact-box">
-
 <h3>📱 WhatsApp</h3>
-
 <a href="https://wa.me/923368317498" target="_blank">
 +92 336 8317498
 </a>
-
 </div>
 
-
 <div class="contact-box">
-
 <h3>📧 Email</h3>
-
 <a href="mailto:larissapereiraseo@gmail.com">
 larissapereiraseo@gmail.com
 </a>
-
 </div>
 
 </div>
-
 </div>
-
 </section>
-
 
 <!-- FOOTER -->
 
 <footer>
-
 <div class="container">
 
 <div class="footer-grid">
 
 <div>
-
-<div class="footer-logo">
-Larissa<span>SEO</span>
-</div>
-
+<div class="footer-logo">Larissa<span>SEO</span></div>
 <p class="footer-description">
 LarissaSEO — professional SEO and link building services for websites and businesses that want stronger online visibility and better search rankings.
 </p>
-
 </div>
-
 
 <div>
-
-<div class="footer-title">
-Navigate
-</div>
+<div class="footer-title">Navigate</div>
 
 <ul class="footer-links">
-
 <li><a href="#home">Home</a></li>
-
 <li><a href="#services">Services</a></li>
-
 <li><a href="#pricing">Pricing</a></li>
-
 <li><a href="#reviews">Reviews</a></li>
-
 <li><a href="#contact">Contact</a></li>
-
 </ul>
-
 </div>
-
 
 <div class="footer-contact">
+<div class="footer-title">Get In Touch</div>
 
-<div class="footer-title">
-Get In Touch
-</div>
-
-<p>
-📱 <a href="https://wa.me/923368317498" target="_blank">
-+92 336 8317498
-</a>
-</p>
-
-<p>
-📧 <a href="mailto:larissapereiraseo@gmail.com">
-larissapereiraseo@gmail.com
-</a>
-</p>
-
+<p>📱 <a href="https://wa.me/923368317498" target="_blank">+92 336 8317498</a></p>
+<p>📧 <a href="mailto:larissapereiraseo@gmail.com">larissapereiraseo@gmail.com</a></p>
 </div>
 
 </div>
-
 
 <div class="footer-bottom">
-
-<div>
-© 2026 <strong>LarissaSEO</strong>. All rights reserved.
-</div>
-
-<div>
-Premium SEO & Link Building
+<div>© 2026 <strong>LarissaSEO</strong>. All rights reserved.</div>
+<div>Premium SEO & Link Building</div>
 </div>
 
 </div>
-
-</div>
-
 </footer>
-
 
 <!-- WHATSAPP BUTTON -->
 
-<a
-class="whatsapp"
-href="https://wa.me/923368317498"
-target="_blank">
+<a class="whatsapp" href="https://wa.me/923368317498" target="_blank">
 💬 WhatsApp
 </a>
-
 
 <!-- BACK TO TOP -->
 
 <a class="top" href="#home">↑</a>
-
 
 </body>
 </html>
