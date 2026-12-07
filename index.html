@@ -5,1174 +5,1030 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>LarissaSEO | Premium SEO & Link Building Agency</title>
+<title>LarissaSEO | Professional SEO Services</title>
+<meta name="description" content="LarissaSEO provides professional off-page SEO, guest posting, Web 2.0 backlinks, forum posting and link building services.">
+<meta name="theme-color" content="#075bd8">
 
-<meta name="description" content="LarissaSEO provides professional SEO, guest posting, link building and digital marketing services for businesses worldwide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Arial,Helvetica,sans-serif;
+:root {
+  --blue:#075bd8;
+  --dark:#101d38;
+  --muted:#64748b;
+  --light:#f2f7ff;
+  --line:#e5ebf4;
 }
 
-html{scroll-behavior:smooth;}
+*{margin:0;padding:0;box-sizing:border-box}
 
 body{
-background:#080808;
-color:#fff;
-line-height:1.6;
-overflow-x:hidden;
+  font-family:'Inter',sans-serif;
+  color:var(--dark);
+  line-height:1.65;
+  background:#fff;
 }
 
-.container{
-width:90%;
-max-width:1200px;
-margin:auto;
+h1,h2,h3,.logo{
+  font-family:'Manrope',sans-serif;
 }
 
-/* NAVBAR */
+a{text-decoration:none;color:inherit}
 
-nav{
-background:#080808;
-padding:20px 0;
-border-bottom:1px solid #292929;
-position:sticky;
-top:0;
-z-index:1000;
+.wrap{
+  width:min(1120px,90%);
+  margin:auto;
 }
 
-.nav-inner{
-display:flex;
-align-items:center;
-justify-content:space-between;
+/* HEADER */
+
+header{
+  height:78px;
+  background:white;
+  border-bottom:1px solid #edf1f7;
+  display:flex;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+
+.navbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
 }
 
 .logo{
-font-size:27px;
-font-weight:800;
-color:#fff;
+  font-size:28px;
+  font-weight:800;
+  letter-spacing:-1px;
+  color:var(--blue);
 }
 
-.logo span,
-.section-title span,
-.hero h1 span{
-color:#ff6b00;
-}
+.logo span{color:var(--dark)}
 
-nav ul{
-display:flex;
-gap:28px;
-list-style:none;
+nav{
+  display:flex;
+  align-items:center;
+  gap:24px;
 }
 
 nav a{
-text-decoration:none;
-color:#ddd;
-font-weight:600;
-transition:.3s;
+  font-size:14px;
+  font-weight:700;
+  color:#293750;
+  cursor:pointer;
 }
 
-nav a:hover{color:#ff6b00;}
+nav a:hover,
+nav a.active{
+  color:var(--blue);
+}
+
+.menu{
+  display:none;
+  border:0;
+  background:none;
+  font-size:27px;
+  cursor:pointer;
+  color:var(--dark);
+}
 
 .btn{
-display:inline-block;
-background:#ff6b00;
-color:#fff;
-padding:13px 25px;
-border-radius:6px;
-text-decoration:none;
-font-weight:700;
-transition:.35s;
-border:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--blue);
+  color:white;
+  padding:12px 22px;
+  border-radius:30px;
+  font-size:14px;
+  font-weight:700;
+  border:1px solid var(--blue);
+  cursor:pointer;
+  transition:.2s;
 }
 
 .btn:hover{
-background:#ff8533;
-transform:translateY(-4px);
-box-shadow:0 10px 25px rgba(255,107,0,.35);
+  background:#0349b1;
+  transform:translateY(-2px);
+}
+
+.btn-outline{
+  background:white;
+  color:var(--blue);
+}
+
+/* PAGE SYSTEM */
+
+.page{
+  display:none;
+  animation:fade .3s ease;
+}
+
+.page.active{display:block}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
 }
 
 /* HERO */
 
 .hero{
-position:relative;
-background:
-linear-gradient(90deg,rgba(0,0,0,.92),rgba(0,0,0,.55)),
-url('background.png') center/cover no-repeat;
-padding:120px 0;
-overflow:hidden;
+  background:linear-gradient(120deg,#f3f8ff,#e8f1ff);
+  padding:75px 0;
 }
 
-.hero::before{
-content:"";
-position:absolute;
-inset:0;
-background:
-radial-gradient(circle at 20% 50%,rgba(255,107,0,.18),transparent 35%),
-radial-gradient(circle at 80% 50%,rgba(255,107,0,.12),transparent 35%);
-animation:heroGlow 6s ease-in-out infinite alternate;
-pointer-events:none;
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:40px;
+  align-items:center;
 }
 
-.hero-content{
-position:relative;
-z-index:1;
-display:grid;
-grid-template-columns:1.2fr .8fr;
-gap:60px;
-align-items:center;
+.eyebrow{
+  display:inline-block;
+  color:var(--blue);
+  background:#dceaff;
+  padding:7px 15px;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.7px;
+  text-transform:uppercase;
+  margin-bottom:18px;
 }
 
-.hero h1{
-font-size:58px;
-line-height:1.1;
-margin-bottom:25px;
-animation:fadeUp 1s ease both;
+h1{
+  font-size:clamp(38px,5vw,59px);
+  line-height:1.12;
+  letter-spacing:-2px;
+  margin-bottom:18px;
 }
+
+h1 span{color:var(--blue)}
 
 .hero p{
-font-size:19px;
-color:#ccc;
-max-width:650px;
-margin-bottom:25px;
-animation:fadeUp 1s ease .2s both;
+  color:var(--muted);
+  font-size:16px;
+  max-width:580px;
+  margin-bottom:25px;
 }
 
-.hero .btn{margin-right:10px;}
-
-.hero-box{
-background:rgba(10,10,10,.85);
-color:#fff;
-padding:45px;
-border-radius:15px;
-border:1px solid #333;
-box-shadow:0 15px 40px rgba(0,0,0,.4);
-animation:heroBox 1s ease .2s both,floating 4s ease-in-out 1.5s infinite;
+.actions{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
 }
 
-.hero-box h2{
-color:#ff6b00;
-font-size:28px;
-margin-bottom:15px;
+.hero-art{
+  min-height:320px;
+  border-radius:25px;
+  background:radial-gradient(circle,#fff 0 28%,#dceaff 29% 65%,#c5dcff 66%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
 }
 
-.hero-box p{
-color:#ccc;
-font-size:16px;
+.laptop{
+  width:76%;
+  background:white;
+  border:9px solid #17243e;
+  border-bottom-width:17px;
+  border-radius:13px;
+  padding:25px 18px;
+  text-align:center;
+  box-shadow:0 18px 35px #12376b25;
+  transform:rotate(-3deg);
 }
 
-/* GENERAL */
-
-section{padding:90px 0;}
-
-.section-title{
-text-align:center;
-margin-bottom:55px;
-animation:fadeUp 1s ease both;
+.laptop strong{
+  font-size:48px;
+  color:var(--blue);
+  font-family:'Manrope';
 }
 
-.section-title h2{
-font-size:42px;
-margin-bottom:12px;
+.laptop small{
+  display:block;
+  font-weight:700;
+  color:#43516a;
 }
 
-.section-title p{color:#aaa;}
-
-/* HOW IT WORKS */
-
-.steps{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:25px;
+.chart{
+  height:65px;
+  display:flex;
+  align-items:end;
+  justify-content:center;
+  gap:8px;
+  margin-top:15px;
 }
 
-.step{
-text-align:center;
-padding:35px 25px;
-border:1px solid #292929;
-border-radius:12px;
-background:#111;
-transition:.4s;
-animation:fadeUp 1s ease both;
+.chart i{
+  width:23px;
+  background:var(--blue);
+  border-radius:4px 4px 0 0;
 }
 
-.step:hover{
-transform:translateY(-10px);
-box-shadow:0 18px 40px rgba(255,107,0,.12);
-border-color:#ff6b00;
+.chart i:nth-child(1){height:25%}
+.chart i:nth-child(2){height:42%}
+.chart i:nth-child(3){height:60%}
+.chart i:nth-child(4){height:78%}
+.chart i:nth-child(5){height:100%}
+
+.trust{
+  display:flex;
+  flex-wrap:wrap;
+  gap:22px;
+  margin-top:28px;
+  color:#34445f;
+  font-size:13px;
+  font-weight:700;
 }
 
-.step-number{
-width:55px;
-height:55px;
-line-height:55px;
-margin:0 auto 20px;
-border-radius:50%;
-background:#ff6b00;
-color:#fff;
-font-size:22px;
-font-weight:bold;
+/* SECTIONS */
+
+.section{
+  padding:60px 0;
 }
 
-.step h3{margin-bottom:10px;}
-
-.step p{color:#aaa;}
-
-/* SERVICES */
-
-.services{background:#111;}
-
-.service-grid{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:25px;
+.heading{
+  text-align:center;
+  max-width:700px;
+  margin:0 auto 35px;
 }
 
-.service{
-background:#181818;
-padding:35px 25px;
-border-radius:12px;
-border:1px solid #292929;
-transition:.4s;
-animation:fadeUp 1s ease both;
+.kicker{
+  color:var(--blue);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
 }
 
-.service:hover{
-transform:translateY(-10px);
-box-shadow:0 18px 40px rgba(255,107,0,.12);
-border-color:#ff6b00;
+h2{
+  font-size:34px;
+  line-height:1.2;
+  letter-spacing:-.8px;
+  margin:9px 0 12px;
 }
 
-.service-icon{
-font-size:35px;
-margin-bottom:15px;
-display:inline-block;
-transition:.4s;
+.heading p,.muted{
+  color:var(--muted);
 }
 
-.service:hover .service-icon{
-transform:scale(1.2) rotate(8deg);
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
 }
 
-.service h3{margin-bottom:10px;}
-
-.service p{color:#aaa;}
-
-/* WHY US */
-
-.why-grid{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:20px;
+.card{
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:23px;
+  background:white;
+  transition:.2s;
 }
 
-.why{
-padding:25px;
-border-left:4px solid #ff6b00;
-background:#111;
-transition:.4s;
+.card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 12px 30px #173b7012;
+  border-color:#c6d9f7;
 }
 
-.why:hover{
-transform:translateX(8px);
-box-shadow:0 12px 30px rgba(255,107,0,.1);
+.ico{
+  font-size:28px;
+  margin-bottom:9px;
 }
 
-.why h3{margin-bottom:7px;}
-
-.why p{color:#aaa;}
-
-/* STATS */
-
-.stats{
-background:#111;
-color:#fff;
-border-top:1px solid #292929;
-border-bottom:1px solid #292929;
+.card h3{
+  font-size:18px;
+  margin-bottom:7px;
 }
 
-.stats-grid{
-display:grid;
-grid-template-columns:repeat(4,1fr);
-gap:20px;
-text-align:center;
+.card p{
+  font-size:14px;
+  color:var(--muted);
+  margin-bottom:12px;
 }
 
-.stat{transition:.4s;}
-
-.stat:hover{transform:translateY(-8px);}
-
-.stat h2{
-font-size:42px;
-color:#ff6b00;
+.text-link{
+  color:var(--blue);
+  font-size:14px;
+  font-weight:700;
 }
 
-.stat p{color:#aaa;}
-
-/* PRICING */
-
-.pricing-grid{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:25px;
+.band{
+  background:var(--light);
+  padding:55px 0;
 }
 
-.price-card{
-border:1px solid #292929;
-border-radius:12px;
-padding:35px 25px;
-text-align:center;
-background:#111;
-transition:.4s;
+.two{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:35px;
+  align-items:center;
 }
 
-.price-card:hover{
-transform:translateY(-10px);
-box-shadow:0 20px 45px rgba(255,107,0,.12);
+.points{
+  list-style:none;
+  margin:17px 0;
 }
 
-.price-card.popular{
-border:2px solid #ff6b00;
-position:relative;
+.points li{
+  margin:9px 0;
+  font-weight:600;
+  font-size:14px;
 }
 
-.popular-label{
-display:inline-block;
-background:#ff6b00;
-padding:5px 15px;
-border-radius:20px;
-font-size:12px;
-font-weight:bold;
-margin-bottom:15px;
+.points li:before{
+  content:"✓";
+  color:var(--blue);
+  font-weight:800;
+  margin-right:10px;
 }
 
-.price{
-font-size:45px;
-font-weight:bold;
-margin:15px 0;
-color:#ff6b00;
+.panel{
+  background:white;
+  border:1px solid var(--line);
+  padding:30px;
+  border-radius:18px;
 }
-
-.price-card ul{
-list-style:none;
-text-align:left;
-margin:25px 0;
-}
-
-.price-card li{
-padding:7px 0;
-color:#bbb;
-}
-
-/* REVIEWS */
-
-.reviews{background:#111;}
-
-.review-grid{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:25px;
-}
-
-.review{
-background:#181818;
-padding:30px;
-border-radius:12px;
-border:1px solid #292929;
-transition:.4s;
-}
-
-.review:hover{
-transform:translateY(-8px);
-box-shadow:0 15px 35px rgba(255,107,0,.1);
-}
-
-.stars{
-color:#ff6b00;
-font-size:20px;
-margin-bottom:15px;
-}
-
-.review p{
-color:#bbb;
-font-style:italic;
-}
-
-.review strong{
-display:block;
-margin-top:20px;
-color:#fff;
-}
-
-/* FAQ */
-
-.faq-grid{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:25px;
-}
-
-.faq{
-padding:25px;
-background:#111;
-border-radius:10px;
-border:1px solid #292929;
-transition:.4s;
-}
-
-.faq:hover{
-transform:translateY(-6px);
-box-shadow:0 12px 30px rgba(255,107,0,.08);
-border-left:4px solid #ff6b00;
-}
-
-.faq h3{margin-bottom:8px;}
-
-.faq p{color:#aaa;}
-
-/* CTA */
 
 .cta{
-background:
-linear-gradient(135deg,rgba(0,0,0,.95),rgba(255,107,0,.15)),
-url('seo-hero.png') center/cover no-repeat;
-color:#fff;
-text-align:center;
-}
-
-.cta h2{
-font-size:42px;
-margin-bottom:15px;
+  background:linear-gradient(120deg,#075bd8,#1249ad);
+  color:white;
+  border-radius:20px;
+  padding:40px;
+  text-align:center;
+  margin:45px auto;
 }
 
 .cta p{
-color:#ccc;
-margin-bottom:20px;
+  color:#e4edff;
+  margin:8px 0 20px;
+}
+
+.cta .btn{
+  background:white;
+  color:var(--blue);
+  border-color:white;
 }
 
 /* CONTACT */
 
-.contact{background:#111;}
-
-.contact-grid{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:25px;
-max-width:800px;
-margin:auto;
+.contact-layout{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
 }
 
-.contact-box{
-background:#181818;
-padding:35px;
-text-align:center;
-border-radius:10px;
-border:1px solid #292929;
-transition:.4s;
+.contact-card{
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:25px;
 }
 
-.contact-box:hover{
-transform:translateY(-8px);
-box-shadow:0 15px 35px rgba(255,107,0,.1);
-border-color:#ff6b00;
+.contact-card p{
+  color:var(--muted);
+  margin:8px 0;
 }
 
-.contact-box h3{margin-bottom:10px;}
-
-.contact-box a{
-color:#ff6b00;
-text-decoration:none;
-font-weight:bold;
-font-size:18px;
+.contact-link{
+  display:block;
+  padding:13px 15px;
+  border-radius:10px;
+  background:#f1f6ff;
+  color:var(--blue);
+  font-weight:700;
+  margin-top:12px;
+  overflow-wrap:anywhere;
 }
+
+.contact-link.whatsapp{
+  background:#eaf8ef;
+  color:#128348;
+}
+
+input,textarea{
+  width:100%;
+  padding:13px;
+  border:1px solid #dce4ef;
+  border-radius:9px;
+  font:inherit;
+  margin:7px 0 12px;
+}
+
+textarea{
+  min-height:105px;
+  resize:vertical;
+}
+
+form button{cursor:pointer}
 
 /* FOOTER */
 
 footer{
-background:#050505;
-color:#aaa;
-padding:65px 0 25px;
+  background:#101d38;
+  color:white;
+  padding:30px 0;
+  text-align:center;
 }
 
-.footer-grid{
-display:grid;
-grid-template-columns:1.3fr 1fr 1fr;
-gap:60px;
-padding-bottom:45px;
-border-bottom:1px solid #292929;
-}
-
-.footer-logo{
-font-size:25px;
-font-weight:800;
-color:#fff;
-margin-bottom:18px;
-}
-
-.footer-logo span{color:#ff6b00;}
-
-.footer-description{
-max-width:330px;
-color:#999;
-line-height:1.8;
-}
-
-.footer-title{
-color:#ff6b00;
-font-size:14px;
-font-weight:bold;
-letter-spacing:1px;
-margin-bottom:20px;
-text-transform:uppercase;
-}
-
-.footer-links{list-style:none;}
-
-.footer-links li{margin-bottom:12px;}
-
-.footer-links a{
-color:#999;
-text-decoration:none;
-transition:.3s;
-}
-
-.footer-links a:hover{
-color:#ff6b00;
-padding-left:5px;
-}
-
-.footer-contact p{
-margin-bottom:15px;
-color:#999;
-}
-
-.footer-contact a{
-color:#999;
-text-decoration:none;
-}
-
-.footer-contact a:hover{color:#ff6b00;}
-
-.footer-bottom{
-display:flex;
-justify-content:space-between;
-align-items:center;
-padding-top:25px;
-color:#777;
-font-size:14px;
-}
-
-.footer-bottom strong{color:#ff6b00;}
-
-/* WHATSAPP */
-
-.whatsapp{
-position:fixed;
-right:20px;
-bottom:20px;
-background:#25d366;
-color:#fff;
-padding:14px 20px;
-border-radius:50px;
-text-decoration:none;
-font-weight:bold;
-z-index:999;
-box-shadow:0 5px 20px rgba(0,0,0,.2);
-animation:whatsappPulse 2s infinite;
-}
-
-.whatsapp:hover{
-background:#1ebe5d;
-color:#fff;
-transform:scale(1.08);
-}
-
-/* BACK TO TOP */
-
-.top{
-position:fixed;
-right:20px;
-bottom:85px;
-width:45px;
-height:45px;
-border-radius:50%;
-background:#ff6b00;
-color:#fff;
-display:flex;
-align-items:center;
-justify-content:center;
-text-decoration:none;
-font-size:20px;
-font-weight:bold;
-z-index:998;
-transition:.3s;
-}
-
-.top:hover{
-transform:translateY(-5px) rotate(360deg);
-box-shadow:0 8px 25px rgba(255,107,0,.35);
-}
-
-/* ANIMATIONS */
-
-@keyframes fadeUp{
-from{opacity:0;transform:translateY(35px);}
-to{opacity:1;transform:translateY(0);}
-}
-
-@keyframes heroBox{
-from{opacity:0;transform:translateX(50px);}
-to{opacity:1;transform:translateX(0);}
-}
-
-@keyframes floating{
-0%,100%{transform:translateY(0);}
-50%{transform:translateY(-10px);}
-}
-
-@keyframes heroGlow{
-from{opacity:.5;transform:scale(1);}
-to{opacity:1;transform:scale(1.05);}
-}
-
-@keyframes whatsappPulse{
-0%{box-shadow:0 5px 20px rgba(0,0,0,.2),0 0 0 0 rgba(37,211,102,.5);}
-70%{box-shadow:0 5px 20px rgba(0,0,0,.2),0 0 0 15px rgba(37,211,102,0);}
-100%{box-shadow:0 5px 20px rgba(0,0,0,.2),0 0 0 0 rgba(37,211,102,0);}
+footer p{
+  color:#b9c5dc;
+  font-size:13px;
+  margin-top:5px;
 }
 
 /* MOBILE */
 
-@media(max-width:900px){
+@media(max-width:850px){
 
-.hero-content{grid-template-columns:1fr;}
+  .menu{display:block}
 
-.steps,
-.service-grid,
-.pricing-grid,
-.review-grid{
-grid-template-columns:1fr 1fr;
+  nav{
+    display:none;
+    position:absolute;
+    top:78px;
+    left:0;
+    right:0;
+    background:white;
+    padding:22px 5%;
+    box-shadow:0 12px 20px #0001;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:17px;
+  }
+
+  nav.open{display:flex}
+
+  .hero-grid,.two{
+    grid-template-columns:1fr;
+  }
+
+  .hero-art{min-height:270px}
+
+  .grid{grid-template-columns:repeat(2,1fr)}
 }
 
-.stats-grid{grid-template-columns:1fr 1fr;}
+@media(max-width:560px){
 
-.footer-grid{grid-template-columns:1fr 1fr;}
+  .hero{padding:50px 0}
 
-}
+  .grid,.contact-layout{
+    grid-template-columns:1fr;
+  }
 
-@media(max-width:600px){
+  .section{padding:45px 0}
 
-nav ul{display:none;}
+  h2{font-size:28px}
 
-nav .btn{
-padding:10px 15px;
-font-size:14px;
-}
+  h1{font-size:39px}
 
-.hero{padding:70px 0;}
+  .cta{padding:30px 20px}
 
-.hero h1{font-size:40px;}
-
-.hero-box{padding:30px;}
-
-.steps,
-.service-grid,
-.why-grid,
-.pricing-grid,
-.review-grid,
-.faq-grid,
-.contact-grid,
-.footer-grid{
-grid-template-columns:1fr;
-}
-
-.stats-grid{grid-template-columns:1fr 1fr;}
-
-.section-title h2{font-size:32px;}
-
-.footer-bottom{
-flex-direction:column;
-gap:10px;
-text-align:center;
-}
-
-.whatsapp{
-right:15px;
-bottom:15px;
-padding:12px 17px;
-font-size:14px;
-}
-
-.top{
-right:15px;
-bottom:75px;
-}
-
-}
-
-@media(prefers-reduced-motion:reduce){
-
-*{
-animation-duration:.01ms !important;
-animation-iteration-count:1 !important;
-transition-duration:.01ms !important;
-scroll-behavior:auto !important;
-}
-
+  .logo{font-size:24px}
 }
 </style>
 </head>
 
 <body>
 
-<!-- NAVIGATION -->
+<header>
+<div class="wrap navbar">
 
-<nav>
-<div class="container nav-inner">
+<a href="#home" class="logo">Larissa<span>SEO</span></a>
 
-<div class="logo">Larissa<span>SEO</span></div>
+<button class="menu" onclick="toggleMenu()" aria-label="Open menu">☰</button>
 
-<ul>
-<li><a href="#home">Home</a></li>
-<li><a href="#services">Services</a></li>
-<li><a href="#pricing">Pricing</a></li>
-<li><a href="#reviews">Reviews</a></li>
-<li><a href="#contact">Contact</a></li>
-</ul>
-
-<a class="btn" href="#contact">Get Started</a>
-
-</div>
+<nav id="navigation">
+<a href="#home" data-page="home">Home</a>
+<a href="#about" data-page="about">About</a>
+<a href="#services" data-page="services">Services</a>
+<a href="#pricing" data-page="pricing">Pricing</a>
+<a href="#packages" data-page="packages">Packages</a>
+<a href="#contact" data-page="contact">Contact</a>
 </nav>
-
-<!-- HERO -->
-
-<header class="hero" id="home">
-<div class="container hero-content">
-
-<div>
-
-<h1>
-Grow Your Website With
-<span>Powerful SEO</span>
-</h1>
-
-<p>
-LarissaSEO helps businesses improve online visibility through professional SEO, link building, guest posting and customized digital marketing solutions.
-</p>
-
-<a class="btn" href="#services">Explore Services</a>
-<a class="btn" href="#contact">Contact Us</a>
-
-</div>
-
-<div class="hero-box">
-
-<h2>🚀 Grow Your Rankings</h2>
-
-<p>
-Build authority, increase visibility and create a stronger online presence with a professional SEO campaign designed around your goals.
-</p>
-
-<br>
-
-<p>
-✔ Quality Link Building<br>
-✔ Professional Service<br>
-✔ Detailed Reports<br>
-✔ Worldwide Support
-</p>
-
-</div>
 
 </div>
 </header>
 
-<!-- HOW IT WORKS -->
 
-<section>
-<div class="container">
+<!-- HOME PAGE -->
 
-<div class="section-title">
-<h2>How <span>LarissaSEO</span> Works</h2>
-<p>A simple and professional process from start to finish.</p>
+<main>
+
+<div class="page active" id="home">
+
+<section class="hero">
+<div class="wrap hero-grid">
+
+<div>
+<div class="eyebrow">Professional Off-Page SEO Services</div>
+
+<h1>Grow Your Website's <span>Visibility</span> with LarissaSEO</h1>
+
+<p>
+Build a stronger online presence with quality backlinks,
+strategic link building and professional off-page SEO services.
+</p>
+
+<div class="actions">
+<a href="#contact" class="btn">Get a Free Quote →</a>
+<a href="#services" class="btn btn-outline">Explore Services</a>
 </div>
 
-<div class="steps">
-
-<div class="step">
-<div class="step-number">1</div>
-<h3>Choose Your Service</h3>
-<p>Select the SEO service or package that matches your requirements.</p>
+<div class="trust">
+<span>✓ Manual Work</span>
+<span>↗ SEO Strategy</span>
+<span>◎ Client Support</span>
+</div>
 </div>
 
-<div class="step">
-<div class="step-number">2</div>
-<h3>We Build Your Campaign</h3>
-<p>Our team works on your campaign according to the selected strategy.</p>
+<div class="hero-art">
+<div class="laptop">
+<strong>SEO</strong>
+<small>Rank Higher • Grow Faster</small>
+<div class="chart">
+<i></i><i></i><i></i><i></i><i></i>
+</div>
+</div>
 </div>
 
-<div class="step">
-<div class="step-number">3</div>
-<h3>Receive Your Report</h3>
-<p>Get a detailed report of the completed work and delivered links.</p>
-</div>
-
-</div>
 </div>
 </section>
 
-<!-- SERVICES -->
+<section class="section">
+<div class="wrap">
 
-<section class="services" id="services">
-<div class="container">
-
-<div class="section-title">
-<h2>Our <span>SEO Services</span></h2>
-<p>Professional SEO solutions for businesses and websites.</p>
+<div class="heading">
+<div class="kicker">Our Expertise</div>
+<h2>SEO Services to Support Your Growth</h2>
+<p>Practical off-page SEO solutions for your website's backlink profile and online visibility.</p>
 </div>
 
-<div class="service-grid">
+<div class="grid">
 
-<div class="service">
-<div class="service-icon">🔗</div>
+<div class="card">
+<div class="ico">✍️</div>
 <h3>Guest Posting</h3>
-<p>Quality guest posting campaigns designed to build authority and relevant backlinks.</p>
+<p>Relevant guest post placements and contextual backlinks.</p>
+<a class="text-link" href="#services">Explore Service →</a>
 </div>
 
-<div class="service">
-<div class="service-icon">🚀</div>
-<h3>PBN Backlinks</h3>
-<p>Premium PBN backlink campaigns for websites looking for stronger link profiles.</p>
-</div>
-
-<div class="service">
-<div class="service-icon">📝</div>
-<h3>Article Submission</h3>
-<p>Strategic article submissions to support your website's online presence.</p>
-</div>
-
-<div class="service">
-<div class="service-icon">🌐</div>
+<div class="card">
+<div class="ico">🌐</div>
 <h3>Web 2.0 Backlinks</h3>
-<p>Web 2.0 properties created as part of a customized link building campaign.</p>
+<p>Content-based properties to diversify your backlink profile.</p>
+<a class="text-link" href="#services">Explore Service →</a>
 </div>
 
-<div class="service">
-<div class="service-icon">📁</div>
-<h3>Directory Links</h3>
-<p>Business and website directory submissions for additional online visibility.</p>
-</div>
-
-<div class="service">
-<div class="service-icon">📈</div>
-<h3>Custom SEO Campaign</h3>
-<p>Custom backlink packages created around your website and campaign requirements.</p>
+<div class="card">
+<div class="ico">💬</div>
+<h3>Forum Posting</h3>
+<p>Useful forum contributions with natural and relevant links.</p>
+<a class="text-link" href="#services">Explore Service →</a>
 </div>
 
 </div>
 </div>
 </section>
 
-<!-- WHY CHOOSE -->
+<section class="band">
+<div class="wrap two">
 
-<section>
-<div class="container">
+<div>
+<div class="kicker">Why LarissaSEO</div>
+<h2>Clear Work. Relevant Links. Professional Support.</h2>
+<p class="muted">We focus on understanding your website goals and selecting services that make sense for your project.</p>
 
-<div class="section-title">
-<h2>Why Choose <span>LarissaSEO?</span></h2>
-<p>Focused on quality, communication and professional delivery.</p>
-</div>
-
-<div class="why-grid">
-
-<div class="why">
-<h3>⭐ Quality Focus</h3>
-<p>We focus on quality and relevance instead of simply delivering a large number of random links.</p>
-</div>
-
-<div class="why">
-<h3>📊 Detailed Reports</h3>
-<p>Receive clear campaign reports so you can review the completed work.</p>
-</div>
-
-<div class="why">
-<h3>⚡ Reliable Delivery</h3>
-<p>Projects are completed according to the delivery timeline of the selected service.</p>
-</div>
-
-<div class="why">
-<h3>💬 Direct Communication</h3>
-<p>Stay connected with us through WhatsApp or email.</p>
-</div>
-
-</div>
-</div>
-</section>
-
-<!-- STATS -->
-
-<section class="stats">
-<div class="container">
-
-<div class="stats-grid">
-
-<div class="stat">
-<h2>4+</h2>
-<p>Years Experience</p>
-</div>
-
-<div class="stat">
-<h2>500+</h2>
-<p>Projects</p>
-</div>
-
-<div class="stat">
-<h2>300+</h2>
-<p>Clients</p>
-</div>
-
-<div class="stat">
-<h2>24/7</h2>
-<p>Support</p>
-</div>
-
-</div>
-</div>
-</section>
-
-<!-- PRICING -->
-
-<section id="pricing">
-<div class="container">
-
-<div class="section-title">
-<h2>Popular <span>SEO Packages</span></h2>
-<p>Choose a package or contact us for a custom campaign.</p>
-</div>
-
-<div class="pricing-grid">
-
-<div class="price-card">
-<h3>Basic</h3>
-<div class="price">$37</div>
-
-<ul>
-<li>✔ 60 Quality Backlinks</li>
-<li>✔ Profile Backlinks</li>
-<li>✔ Web 2.0 Links</li>
-<li>✔ Directory Links</li>
-<li>✔ Basic Report</li>
-<li>✔ 3–5 Days Delivery</li>
+<ul class="points">
+<li>Careful, manual-oriented execution</li>
+<li>Relevant link-building opportunities</li>
+<li>Clear communication</li>
+<li>Services for different niches</li>
 </ul>
 
-<a class="btn" href="#contact">Order Now</a>
+<a href="#about" class="btn">About Us →</a>
 </div>
 
-<div class="price-card popular">
-<div class="popular-label">MOST POPULAR</div>
-<h3>Professional</h3>
-<div class="price">$85</div>
+<div class="panel">
+<h3>Build Your SEO Foundation</h3>
+<p class="muted">A considered approach to off-page SEO can support your wider digital marketing strategy. Search results depend on many factors, including your website, competition and content.</p>
+</div>
 
-<ul>
-<li>✔ 125 Quality Backlinks</li>
-<li>✔ Guest Post Links</li>
-<li>✔ Web 2.0 Links</li>
-<li>✔ Directory Links</li>
-<li>✔ Contextual Links</li>
-<li>✔ Detailed Report</li>
-<li>✔ 5–7 Days Delivery</li>
+</div>
+</section>
+
+</div>
+
+
+<!-- ABOUT PAGE -->
+
+<div class="page" id="about">
+
+<section class="hero">
+<div class="wrap hero-grid">
+
+<div>
+<div class="eyebrow">About LarissaSEO</div>
+<h1>A Practical Approach to <span>Off-Page SEO</span></h1>
+<p>Professional link-building services with a focus on relevance, careful execution and clear communication.</p>
+<a href="#contact" class="btn">Contact Us →</a>
+</div>
+
+<div class="hero-art">
+<div class="laptop">
+<strong>SEO</strong>
+<small>Grow Your Business Online</small>
+<div class="chart"><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="section">
+<div class="wrap two">
+
+<div>
+<div class="kicker">Our Approach</div>
+<h2>SEO Work Built Around Your Website Goals</h2>
+<p class="muted">Every website has different needs. We focus on understanding your niche, target pages and objectives before discussing suitable off-page SEO services.</p>
+
+<ul class="points">
+<li>Understand your website and goals</li>
+<li>Discuss relevant link-building options</li>
+<li>Focus on careful execution</li>
+<li>Keep communication clear</li>
 </ul>
-
-<a class="btn" href="#contact">Order Now</a>
 </div>
 
-<div class="price-card">
-<h3>Premium</h3>
-<div class="price">$299</div>
+<div class="panel">
+<h3>What We Value</h3>
+<p class="muted">Relevance, transparency, consistency and responsible SEO practices. We do not promise guaranteed rankings because search performance depends on many factors.</p>
+</div>
 
-<ul>
-<li>✔ 180 Quality Backlinks</li>
-<li>✔ Premium Link Building</li>
-<li>✔ Guest Posting</li>
-<li>✔ PBN Campaign</li>
-<li>✔ Contextual Links</li>
-<li>✔ Detailed SEO Report</li>
-<li>✔ Priority Support</li>
+</div>
+</section>
+
+</div>
+
+
+<!-- SERVICES PAGE -->
+
+<div class="page" id="services">
+
+<section class="hero">
+<div class="wrap">
+<div class="eyebrow">What We Do</div>
+<h1>Professional Off-Page SEO <span>Services</span></h1>
+<p>Explore our link-building services to help diversify your backlink profile and support your online visibility.</p>
+</div>
+</section>
+
+<section class="section">
+<div class="wrap">
+
+<div class="grid">
+
+<div class="card">
+<div class="ico">✍️</div>
+<h3>Guest Posting</h3>
+<p>Relevant guest post placements with contextual links where suitable.</p>
+<a class="text-link" href="#contact">Order Inquiry →</a>
+</div>
+
+<div class="card">
+<div class="ico">🌐</div>
+<h3>Web 2.0 Backlinks</h3>
+<p>Content-based Web 2.0 pages to diversify link sources.</p>
+<a class="text-link" href="#contact">Order Inquiry →</a>
+</div>
+
+<div class="card">
+<div class="ico">💬</div>
+<h3>Forum Posting</h3>
+<p>Relevant contributions to forum discussions with natural links.</p>
+<a class="text-link" href="#contact">Order Inquiry →</a>
+</div>
+
+<div class="card">
+<div class="ico">👤</div>
+<h3>Profile Backlinks</h3>
+<p>Business and profile listings on appropriate platforms.</p>
+<a class="text-link" href="#contact">Order Inquiry →</a>
+</div>
+
+<div class="card">
+<div class="ico">📁</div>
+<h3>Directory Submission</h3>
+<p>Submissions to suitable directories for business discovery.</p>
+<a class="text-link" href="#contact">Order Inquiry →</a>
+</div>
+
+<div class="card">
+<div class="ico">📝</div>
+<h3>Article Submission</h3>
+<p>Article placements on relevant platforms with contextual links.</p>
+<a class="text-link" href="#contact">Order Inquiry →</a>
+</div>
+
+</div>
+</div>
+</section>
+
+</div>
+
+
+<!-- PRICING PAGE -->
+
+<div class="page" id="pricing">
+
+<section class="hero">
+<div class="wrap">
+<div class="eyebrow">Our Pricing</div>
+<h1>Simple and Flexible <span>SEO Pricing</span></h1>
+<p>Every website and SEO project has different requirements. Contact us for pricing based on your selected services and quantity.</p>
+<a href="#contact" class="btn">Request a Quote →</a>
+</div>
+</section>
+
+<section class="section">
+<div class="wrap">
+
+<div class="heading">
+<div class="kicker">Choose Your Service</div>
+<h2>Pricing Based on Your Requirements</h2>
+<p>Tell us about your website, target URLs and preferred service.</p>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<div class="ico">🔗</div>
+<h3>Link Building</h3>
+<p>Guest posting, Web 2.0 and contextual backlink options.</p>
+<a class="text-link" href="#contact">Request Pricing →</a>
+</div>
+
+<div class="card">
+<div class="ico">💬</div>
+<h3>Community Links</h3>
+<p>Forum posting and profile backlink services.</p>
+<a class="text-link" href="#contact">Request Pricing →</a>
+</div>
+
+<div class="card">
+<div class="ico">📄</div>
+<h3>Content Distribution</h3>
+<p>Article submission and directory listing options.</p>
+<a class="text-link" href="#contact">Request Pricing →</a>
+</div>
+
+</div>
+</div>
+</section>
+
+</div>
+
+
+<!-- PACKAGES PAGE -->
+
+<div class="page" id="packages">
+
+<section class="hero">
+<div class="wrap">
+<div class="eyebrow">SEO Packages</div>
+<h1>Find a Package for Your <span>SEO Goals</span></h1>
+<p>Choose a service direction and discuss a package based on your website and project requirements.</p>
+<a href="#contact" class="btn">Get Package Details →</a>
+</div>
+</section>
+
+<section class="section">
+<div class="wrap">
+
+<div class="heading">
+<div class="kicker">Flexible Packages</div>
+<h2>Packages for Different Needs</h2>
+<p>Package details and pricing can be discussed according to your requirements.</p>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<div class="ico">🌱</div>
+<h3>Starter Package</h3>
+<p>For websites beginning to develop a more diverse backlink profile.</p>
+<ul class="points">
+<li>Discuss website goals</li>
+<li>Select suitable link types</li>
+<li>Order communication</li>
 </ul>
+<a href="#contact" class="btn">Ask for Details</a>
+</div>
 
-<a class="btn" href="#contact">Order Now</a>
+<div class="card">
+<div class="ico">📈</div>
+<h3>Growth Package</h3>
+<p>For businesses looking to combine multiple off-page SEO services.</p>
+<ul class="points">
+<li>Service mix discussion</li>
+<li>Target URL planning</li>
+<li>Order communication</li>
+</ul>
+<a href="#contact" class="btn">Ask for Details</a>
+</div>
+
+<div class="card">
+<div class="ico">⭐</div>
+<h3>Custom Package</h3>
+<p>For projects with specific niches, quantities or placement needs.</p>
+<ul class="points">
+<li>Custom requirements</li>
+<li>Tailored service discussion</li>
+<li>Clear communication</li>
+</ul>
+<a href="#contact" class="btn">Ask for Details</a>
 </div>
 
 </div>
 </div>
 </section>
 
-<!-- REVIEWS -->
-
-<section class="reviews" id="reviews">
-<div class="container">
-
-<div class="section-title">
-<h2>Client <span>Reviews</span></h2>
-<p>Feedback from clients around the world.</p>
 </div>
 
-<div class="review-grid">
 
-<div class="review">
-<div class="stars">★★★★★</div>
-<p>"Professional service, quick communication and a detailed report. Very satisfied with the work."</p>
-<strong>— Client, USA</strong>
-</div>
+<!-- CONTACT PAGE -->
 
-<div class="review">
-<div class="stars">★★★★★</div>
-<p>"Good communication and fast delivery. The campaign was completed exactly as discussed."</p>
-<strong>— Client, UK</strong>
-</div>
+<div class="page" id="contact">
 
-<div class="review">
-<div class="stars">★★★★★</div>
-<p>"Great experience with LarissaSEO. Professional service and good support throughout the project."</p>
-<strong>— Client, Indonesia</strong>
-</div>
-
-</div>
+<section class="hero">
+<div class="wrap">
+<div class="eyebrow">Get in Touch</div>
+<h1>Let's Discuss Your <span>SEO Project</span></h1>
+<p>Contact LarissaSEO for guest posting, backlink building and off-page SEO services.</p>
 </div>
 </section>
 
-<!-- FAQ -->
+<section class="section">
+<div class="wrap">
 
-<section>
-<div class="container">
-
-<div class="section-title">
-<h2>Frequently Asked <span>Questions</span></h2>
+<div class="heading">
+<div class="kicker">Contact Us</div>
+<h2>We Would Love to Hear From You</h2>
+<p>Send your website details and tell us which SEO service you need.</p>
 </div>
 
-<div class="faq-grid">
+<div class="contact-layout">
 
-<div class="faq">
-<h3>How long does delivery take?</h3>
-<p>Delivery depends on the package selected. The estimated delivery time is shown with each package.</p>
-</div>
+<div class="contact-card">
+<h2>Contact Details</h2>
+<p>Reach us directly through WhatsApp or email.</p>
 
-<div class="faq">
-<h3>Do you provide reports?</h3>
-<p>Yes. Campaign reports are provided according to the selected service.</p>
-</div>
-
-<div class="faq">
-<h3>Can I request a custom package?</h3>
-<p>Yes. Contact us with your requirements and we can discuss a custom campaign.</p>
-</div>
-
-<div class="faq">
-<h3>How can I place an order?</h3>
-<p>Contact us through WhatsApp or email to discuss your project.</p>
-</div>
-
-</div>
-</div>
-</section>
-
-<!-- CTA -->
-
-<section class="cta">
-<div class="container">
-
-<h2>Ready To Grow Your Website?</h2>
-<p>Let's discuss your SEO campaign and find the right solution for your website.</p>
-<a class="btn" href="#contact">Start Your Campaign</a>
-
-</div>
-</section>
-
-<!-- CONTACT -->
-
-<section class="contact" id="contact">
-<div class="container">
-
-<div class="section-title">
-<h2>Contact <span>LarissaSEO</span></h2>
-<p>Get in touch with us today.</p>
-</div>
-
-<div class="contact-grid">
-
-<div class="contact-box">
-<h3>📱 WhatsApp</h3>
-<a href="https://wa.me/923368317498" target="_blank">
-+92 336 8317498
+<a class="contact-link whatsapp"
+href="https://wa.me/923368317498"
+target="_blank" rel="noopener">
+🟢 WhatsApp: +92 336 8317498
 </a>
+
+<a class="contact-link"
+href="mailto:larissapereiraseo@gmail.com">
+📧 Email: larissapereiraseo@gmail.com
+</a>
+
 </div>
 
-<div class="contact-box">
-<h3>📧 Email</h3>
-<a href="mailto:larissapereiraseo@gmail.com">
-larissapereiraseo@gmail.com
-</a>
+<div class="contact-card">
+<h2>Send an Inquiry</h2>
+
+<form action="https://formsubmit.co/larissapereiraseo@gmail.com" method="POST">
+
+<input type="hidden" name="_subject" value="New LarissaSEO Website Inquiry">
+<input type="hidden" name="_captcha" value="false">
+
+<input type="text" name="name" placeholder="Your Name" required>
+
+<input type="email" name="email" placeholder="Your Email" required>
+
+<input type="text" name="website" placeholder="Your Website URL">
+
+<textarea name="message" placeholder="Tell us about your SEO project..." required></textarea>
+
+<button class="btn" type="submit">Send Message →</button>
+
+</form>
 </div>
 
 </div>
 </div>
 </section>
+
+</div>
+
+</main>
+
 
 <!-- FOOTER -->
 
 <footer>
-<div class="container">
+<div class="wrap">
 
-<div class="footer-grid">
+<a class="logo" href="#home" style="color:white">Larissa<span style="color:#9fc5ff">SEO</span></a>
 
-<div>
-<div class="footer-logo">Larissa<span>SEO</span></div>
-<p class="footer-description">
-LarissaSEO — professional SEO and link building services for websites and businesses that want stronger online visibility and better search rankings.
-</p>
-</div>
+<p>Professional Off-Page SEO & Link Building Services</p>
 
-<div>
-<div class="footer-title">Navigate</div>
+<p>WhatsApp: +92 336 8317498</p>
 
-<ul class="footer-links">
-<li><a href="#home">Home</a></li>
-<li><a href="#services">Services</a></li>
-<li><a href="#pricing">Pricing</a></li>
-<li><a href="#reviews">Reviews</a></li>
-<li><a href="#contact">Contact</a></li>
-</ul>
-</div>
+<p>Email: larissapereiraseo@gmail.com</p>
 
-<div class="footer-contact">
-<div class="footer-title">Get In Touch</div>
-
-<p>📱 <a href="https://wa.me/923368317498" target="_blank">+92 336 8317498</a></p>
-<p>📧 <a href="mailto:larissapereiraseo@gmail.com">larissapereiraseo@gmail.com</a></p>
-</div>
-
-</div>
-
-<div class="footer-bottom">
-<div>© 2026 <strong>LarissaSEO</strong>. All rights reserved.</div>
-<div>Premium SEO & Link Building</div>
-</div>
+<p>© <span id="year"></span> LarissaSEO. All Rights Reserved.</p>
 
 </div>
 </footer>
 
-<!-- WHATSAPP BUTTON -->
 
-<a class="whatsapp" href="https://wa.me/923368317498" target="_blank">
-💬 WhatsApp
-</a>
+<script>
 
-<!-- BACK TO TOP -->
+/* NAVIGATION */
 
-<a class="top" href="#home">↑</a>
+function showPage(pageName){
+
+  const pages=document.querySelectorAll(".page");
+
+  pages.forEach(page=>{
+    page.classList.remove("active");
+  });
+
+  const selected=document.getElementById(pageName);
+
+  if(selected){
+    selected.classList.add("active");
+  }
+
+  document.querySelectorAll("nav a").forEach(link=>{
+    link.classList.toggle(
+      "active",
+      link.dataset.page===pageName
+    );
+  });
+
+  document.querySelector("nav").classList.remove("open");
+
+  window.scrollTo({top:0,behavior:"smooth"});
+
+  if(location.hash !== "#"+pageName){
+    history.pushState(null,"","#"+pageName);
+  }
+
+}
+
+function toggleMenu(){
+  document.querySelector("nav").classList.toggle("open");
+}
+
+document.querySelectorAll('a[href^="#"]').forEach(link=>{
+
+  link.addEventListener("click",function(event){
+
+    const pageName=this.getAttribute("href").substring(1);
+
+    if(document.getElementById(pageName)){
+      event.preventDefault();
+      showPage(pageName);
+    }
+
+  });
+
+});
+
+function loadPage(){
+
+  const pageName=location.hash.replace("#","") || "home";
+
+  if(document.getElementById(pageName)){
+    showPage(pageName);
+  }else{
+    showPage("home");
+  }
+
+}
+
+window.addEventListener("popstate",loadPage);
+
+document.getElementById("year").textContent=new Date().getFullYear();
+
+loadPage();
+
+</script>
 
 </body>
 </html>
